@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olive Bistro & Bar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #f1c40f;
+            --text-color: #333;
+            --background-color: #f9f9f9;
+            --font-family: 'Poppins', sans-serif;
+            --heading-font-family: 'Playfair Display', serif;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            scroll-behavior: smooth;
+        }
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        .nav-bar .logo {
+            font-family: var(--heading-font-family);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .nav-bar .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        .nav-bar .nav-links li {
+            margin-left: 2rem;
+        }
+        .nav-bar .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .nav-bar .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        .hero {
+            background-image: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?restaurant,mediterranean');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+        }
+        .hero .content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+        .hero .content h1 {
+            font-family: var(--heading-font-family);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero .content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .hero .content .rating {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .hero .content .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .hero .content .cta-btns button {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .hero .content .cta-btns button:hover {
+            background-color: var(--secondary-color);
+        }
+        .about, .services, .booking, .contact {
+            padding: 4rem 2rem;
+        }
+        .about h2, .services h2, .booking h2, .contact h2 {
+            font-family: var(--heading-font-family);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .services .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .services .menu-item {
+            background-color: #fff;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .services .menu-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .booking form {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .booking form label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .booking form input, .booking form select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+        }
+        .booking form button[type="submit"] {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .booking form button[type="submit"]:hover {
+            background-color: var(--secondary-color);
+        }
+        .contact .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .contact .contact-info div {
+            flex-basis: calc(50% - 1rem);
+        }
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #25D366;
+            color: #fff;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-bar .nav-links {
+                margin-top: 1rem;
+            }
+            .nav-bar .nav-links li {
+                margin-left: 0;
+                margin-right: 2rem;
+            }
+            .hero .content h1 {
+                font-size: 2rem;
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+        .delay-1 {
+            animation-delay: 0.5s;
+        }
+        .delay-2 {
+            animation-delay: 1s;
+        }
+        .delay-3 {
+            animation-delay: 1.5s;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="logo">Olive Bistro & Bar</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Menu</a></li>
+            <li><a href="#booking">Booking</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <section class="hero">
+        <div class="content fade-in">
+            <h1>Olive Bistro & Bar</h1>
+            <p>Stylish bungalow restaurant with teal & white decor, plus lake views & upscale Mediterranean fare.</p>
+            <div class="rating">4.3/5 (8766 reviews)</div>
+            <div class="cta-btns">
+                <button>Book a Table</button>
+                <button>View Menu</button>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="about fade-in delay-1">
+        <h2>About Us</h2>
+        <p>Olive Bistro & Bar is a stylish bungalow restaurant with teal & white decor, plus lake views & upscale Mediterranean fare. Our chefs use only the freshest ingredients to create delicious dishes that will transport you to the Mediterranean coast.</p>
+    </section>
+    <section id="services" class="services fade-in delay-2">
+        <h2>Our Menu</h2>
+        <div class="menu-items">
+            <div class="menu-item">
+                <h3>Grilled Salmon</h3>
+                <p>Fresh salmon grilled to perfection, served with roasted vegetables.</p>
+                <p>$25</p>
+            </div>
+            <div class="menu-item">
+                <h3>Mediterranean Salad</h3>
+                <p>Mixed greens, cherry tomatoes, cucumber, red onion, feta cheese, and olives, topped with a zesty lemon-tahini dressing.</p>
+                <p>$15</p>
+            </div>
+            <div class="menu-item">
+                <h3>Lamb Koftas</h3>
+                <p>Grilled lamb koftas served with a side of tangy tzatziki sauce.</p>
+                <p>$18</p>
+            </div>
+            <div class="menu-item">
+                <h3>Seafood Paella</h3>
+                <p>Saffron-infused paella loaded with shrimp, mussels, clams, and chorizo.</p>
+                <p>$30</p>
+            </div>
+        </div>
+    </section>
+    <section id="booking" class="booking fade-in delay-3">
+        <h2>Book a Table</h2>
+        <form action="https://formspree.io/f/REPLACE_FORM_ID" method="POST">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone" required>
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required>
+            <label for="time">Time:</label>
+            <input type="time" id="time" name="time" required>
+            <label for="guests">Guests:</label>
+            <select id="guests" name="guests" required>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5+</option>
+            </select>
+            <button type="submit">Book Now</button>
+        </form>
+    </section>
+    <section id="contact" class="contact">
+        <h2>Get in Touch</h2>
+        <div class="contact-info">
+            <div>
+                <p>Phone: +91 92489 12347</p>
+                <p>Email: [info@olivebistro.com](mailto:info@olivebistro.com)</p>
+            </div>
+            <div>
+                <p>Address: Durgam Cheruvu At Kona's, Road No 46, Jubilee Hills, Hyderabad, Telangana 500033, India</p>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.3129831191427!2d78.3927274!3d17.4295492!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sOlive%20Bistro%20%26%20Bar!5e0!3m2!1sen!2sin!4v1643723406401!5m2!1sen!2sin" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    <a href="https://wa.me/919248912347" target="_blank" class="whatsapp-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12.251 14.502c.283 0 .536-.055.76-.164l4.415-1.633a.75.75 0 0 1 .965.962l-1.634 4.415c-.11.226-.164.48-.164.763 0 .566.46 1.026 1.026 1.026.283 0 .536-.055.76-.164l4.415-1.633a.75.75 0 0 1 .965.962l-1.634 4.415c-.11.226-.164.48-.164.763 0 .566.46 1.026 1.026 1.026.283 0 .536-.055.76-.164l4.415-1.633a.75.75 0 0 1 .965.962l-6.048 2.236c-2.356.871-4.883.871-7.24 0l-6.048-2.236a.75.75 0 0 1 .965-.962l4.415 1.633c.224.109.478.164.76.164.566 0 1.026-.46 1.026-1.026 0-.283-.055-.536-.164-.76l-1.634-4.415a.75.75 0 0 1 .962-.965l4.415 1.633c.224.109.478.164.76.164z"/></svg>
+    </a>
+    <footer class="footer">
+        <p>&copy; 2023 Olive Bistro & Bar. All Rights Reserved.</p>
+    </footer>
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
